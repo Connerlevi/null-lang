@@ -1,0 +1,20 @@
+; Null — Business Logic Example
+; Demonstrates constrained functions and real-world patterns
+
+; Withdraw with precondition and effect declaration
+(: withdraw {:pre (and (> b 0) (<= b a.bal)) :fx [write/accounts]}
+  (set a .bal (- a.bal b)))
+; → def withdraw(account, amount):
+; →     assert (amount > 0) and (amount <= account.bal)
+; →     # effects: write/accounts
+; →     account.bal = (account.bal - amount)
+; →     return account
+
+; Tiered pricing
+(: tier-price
+  (cond
+    (<= a 10)   (* a 29.99)
+    (<= a 50)   (+ (* 10 29.99) (* (- a 10) 24.99))
+    (<= a 100)  (+ (* 10 29.99) (* 40 24.99) (* (- a 50) 19.99))
+    _            (+ (* 10 29.99) (* 40 24.99) (* 50 19.99) (* (- a 100) 14.99))))
+; → def tier_price(quantity): ...

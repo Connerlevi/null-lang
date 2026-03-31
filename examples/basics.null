@@ -1,0 +1,26 @@
+; Null — Example Programs
+; Each program shows Null source. Run through the Null renderer to see Python output.
+
+; Simple function — 6 tokens
+(: add (+ a b))
+; → def add(a, b): return (a + b)
+
+; Multi-branch conditional — 27 tokens
+(: grade (cond (>= a 90) "A" (>= a 80) "B" (>= a 70) "C" (>= a 60) "D" _ "F"))
+; → def grade(score): if score >= 90: return "A" elif ...
+
+; Sequential bindings
+(: process-payment (let (validate-card a) (calculate-total b) (apply-discount q c) (charge p r)))
+; → def process_payment(card, items, discount_code): ...
+
+; Error handling
+(: safe-fetch (trap (let (fetch a) (parse-json p)) (fn (do (log %err) nil))))
+; → def safe_fetch(url): try: ... except Exception as err: ...
+
+; Pipeline: filter, map, sort
+(: adult-names (>> a (filter (fn (>= a.age 18))) (map (fn a.name)) sort))
+; → def adult_names(users): return sorted([x.name for x in ...])
+
+; Data structure
+(S User {name:str age:int email:str})
+; → @dataclass class User: name: str; age: int; email: str

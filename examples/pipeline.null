@@ -1,0 +1,24 @@
+; Null — Pipeline Example
+; Demonstrates the pipe-forward operator (>>)
+
+; Request handler pipeline
+(: handle-request
+  (>> parse-body
+      authenticate
+      authorize
+      serialize-response))
+; → def handle_request(request):
+; →     body = parse_body(request)
+; →     user = authenticate(body)
+; →     authorized = authorize(user)
+; →     return serialize_response(authorized)
+
+; Data processing pipeline
+(: process-names
+  (>> a
+      (map (fn (trim a)))
+      (map (fn (lower a)))
+      (filter (fn (not (empty? a))))
+      sort))
+; → def process_names(items):
+; →     return sorted([x for x in [x.lower() for x in [x.strip() for x in items]] if not len(x) == 0])
