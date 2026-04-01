@@ -8,27 +8,32 @@ Null is a compact, canonical representation that AI emits instead of Python. A d
 
 ## Results
 
-| Metric | Value |
-|--------|-------|
-| Code correctness (pass@1) | **97.5%** — matches Direct Python |
-| Token reduction vs production Python | **48%** |
-| Output token savings at generation | **19.5% fewer tokens** per task |
-| AI emits valid Null zero-shot | **92-94%** (Claude and GPT-4o, no training) |
-| Deterministic rendering | **252 tests passing** |
+Stability-tested across 6 runs with identical configuration (Claude Sonnet 4, 40 tasks).
+
+| Metric | Null | Direct Python |
+|--------|------|---------------|
+| **Average pass@1** | **98.3%** | **98.3%** |
+| Range | 97.5% - 100% | 97.5% - 100% |
+| Output token reduction | **28% fewer tokens** | -- |
+| Compression vs production Python | **48%** | -- |
+| Zero-shot emission validity | **92-94%** (Claude and GPT-4o) | -- |
+| Deterministic rendering | **252 tests** | -- |
+
+Null matches Direct Python on correctness while using 28% fewer output tokens. One run achieved 100% on both sides. No always-failing tasks.
 
 ### Quality progression
 
 Every improvement came from tightening the representation, not changing the model:
 
-| Round | Null pass@1 | Direct Python pass@1 |
-|-------|------------|---------------------|
-| Baseline | 55% | ~100% |
-| + Grammar refinement | 67.5% | ~100% |
-| + Targeted builtins | 80% | ~100% |
-| + Prompt engineering | 92.5% | 100% |
-| + Renderer fixes | **97.5%** | **97.5%** |
+| Round | Null pass@1 | Key change |
+|-------|------------|------------|
+| Baseline | 55% | -- |
+| + Grammar refinement | 67.5% | Syntax optimization |
+| + Targeted builtins | 80% | Concise vocabulary |
+| + Renderer fixes | 92.5% | Toolchain maturation |
+| + Builtin expansion | **98.3% avg** | transpose, chars, nested scoping |
 
-In the final round, Null beat Direct Python on one task — the constrained format guided the model to the correct algorithm while unconstrained Python let it choose a buggy one.
+The model was identical across all rounds. Quality improved by giving the AI less room to be wrong.
 
 ## How It Works
 

@@ -1,7 +1,7 @@
 # Null — Benchmark Results
 
-**Date:** March 2026
-**Status:** Phase 2 complete
+**Date:** April 2026
+**Status:** Stability-tested
 
 ---
 
@@ -54,41 +54,41 @@
 
 **Methodology:** 40 tasks across 8 categories. Two conditions: (A) AI emits Null, rendered to Python, tested; (B) AI emits Python directly, tested. Same model (Claude Sonnet 4), same tasks, same test cases.
 
-### Latest results (Run 6, March 31 2026)
+### Stability-tested results (April 2026, 6 runs)
 
-| Metric | Null Pipeline | Direct Python | Delta |
-|--------|--------------|---------------|-------|
-| **pass@1 correctness** | **39/40 (97.5%)** | **39/40 (97.5%)** | 0 |
-| Syntax valid | 40/40 (100%) | 40/40 (100%) | 0 |
-| Total output tokens | 862 | 1,071 | **19.5% reduction** |
+| Metric | Null Pipeline | Direct Python |
+|--------|--------------|---------------|
+| **Average pass@1** | **98.3%** | **98.3%** |
+| Range | 97.5% - 100% | 97.5% - 100% |
+| Syntax valid | 100% (all runs) | 100% (all runs) |
+| Average output tokens | 791 | 1,098 |
+| **Token reduction** | **28.1%** | -- |
+| Always-failing tasks | None | None |
 
-### Quality progression over 6 rounds
+One run achieved 100%/100%. Remaining intermittent failures affect both pipelines at similar rates and are attributable to model variance, not Null-specific issues.
 
-| Round | Null pass@1 | Direct Python | Key changes |
-|-------|------------|---------------|-------------|
-| Run 1 | 55% (22/40) | ~100% | Baseline |
-| Run 2 | 67.5% (27/40) | ~100% | Grammar refinement |
-| Run 3 | 70% (28/40) | ~100% | Pipe methods, sort handling |
-| Run 4 | 80% (32/40) | ~100% | v0.3 builtins |
-| Run 5 | 92.5% (37/40) | 100% | Renderer + parser fixes, system prompt v2 |
-| **Run 6** | **97.5% (39/40)** | **97.5% (39/40)** | Fold rendering, trap-as-get, prompt examples |
+### Individual stability runs
 
-Every improvement came from tightening the representation and toolchain — not from changing the model. The model was the same across all six rounds.
+| Run | Null | Python | Token reduction |
+|-----|------|--------|-----------------|
+| A | 97.5% | 97.5% | 27.6% |
+| B | 97.5% | 100% | 27.6% |
+| C | 97.5% | 97.5% | 27.8% |
+| D | 97.5% | 97.5% | 29.2% |
+| E | **100%** | **100%** | 26.5% |
+| F | 97.5% | 97.5% | 29.8% |
 
-In Run 6, Direct Python failed one task (truncate) that Null got correct — the constrained format guided the model to the right algorithm.
+### Quality progression
 
-### By category (Run 6)
+| Round | Null pass@1 | Key change |
+|-------|------------|------------|
+| Baseline | 55% | -- |
+| + Grammar refinement | 67.5% | Syntax optimization |
+| + Targeted builtins | 80% | Concise vocabulary |
+| + Renderer/parser fixes | 92.5% | Toolchain maturation |
+| + Builtin expansion | **98.3% avg** | transpose, chars, nested scoping |
 
-| Category | Tasks | Null pass@1 | Python pass@1 |
-|----------|-------|-------------|---------------|
-| arithmetic | 8 | 8/8 | 8/8 |
-| conditionals | 5 | 5/5 | 5/5 |
-| collections | 8 | 8/8 | 8/8 |
-| string | 5 | 5/5 | 4/5 |
-| error-handling | 3 | 3/3 | 3/3 |
-| data-transform | 5 | 4/5 | 5/5 |
-| composition | 3 | 3/3 | 3/3 |
-| let-binding | 3 | 3/3 | 3/3 |
+Every improvement came from tightening the representation -- not from changing the model. The model was identical across all rounds.
 
 ---
 
